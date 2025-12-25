@@ -1,0 +1,28 @@
+{
+  "name": "rubenscript-parser",
+  "version": "1.0.0",
+  "description": "RubenScript Parser - ANTLR4-based compiler package",
+  "author": "Ruben",
+  "license": "MIT",
+  "main": "dist/src/ts/index.js",
+  "types": "dist/src/ts/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "antlr": "cd src/g4 && java -cp ~/lib/antlr-4.13.1-complete.jar org.antlr.v4.Tool -o ../ts/gen -visitor -Dlanguage=TypeScript RubenScript.g4"
+  },
+  "dependencies": {
+    "antlr4": "^4.13.1-patch-1"
+  },
+  "devDependencies": {
+    "@types/jest": "^28.1.1",
+    "@types/node": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^5.36.1",
+    "@typescript-eslint/parser": "^5.36.1",
+    "eslint": "^8.23.0",
+    "jest": "^28.1.3",
+    "ts-jest": "^28.0.8",
+    "typescript": "^4.9.5"
+  }
+}

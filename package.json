@@ -1,0 +1,18 @@
+{
+  "name": "rubenscript-project",
+  "version": "1.0.0",
+  "description": "RubenScript Language - VS Code Language Server Extension with ANTLR4 Parser",
+  "author": "Ruben",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "ts-template-package",
+    "lsp-sample"
+  ],
+  "scripts": {
+    "install-all": "npm install && npm install --workspace=ts-template-package && npm install --workspace=lsp-sample",
+    "build": "npm run build --workspace=ts-template-package && npm run build --workspace=lsp-sample",
+    "watch": "npm run watch --workspace=lsp-sample",
+    "test": "npm test --workspace=ts-template-package && npm test --workspace=lsp-sample"
+  }
+}
