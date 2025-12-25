@@ -10,7 +10,7 @@
     "build": "tsc",
     "watch": "tsc -w",
     "test": "jest",
-    "antlr": "cd src/g4 && java -cp ~/lib/antlr-4.13.1-complete.jar org.antlr.v4.Tool -o ../ts/gen -visitor -Dlanguage=TypeScript RubenScript.g4"
+    "antlr": "java -jar tools/antlr-4.13.1-complete.jar -Dlanguage=TypeScript -visitor -o src/ts/gen RubenScript.g4"
   },
   "dependencies": {
     "antlr4": "^4.13.1-patch-1"
