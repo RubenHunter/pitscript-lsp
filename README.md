@@ -59,14 +59,6 @@ The parser is built using **ANTLR4** - a parser generator that reads grammar fil
 - **Expressions**: arithmetic and comparison operators
 - **Function calls**: with arguments
 
-## Semantic Analysis
+## Work in progress...
 
-*Documentation in progress...*
-
-## Code Completion
-
-*Documentation in progress...*
-
-## Testing
-
-*Documentation in progress...*
+Details on semantic analysis, code completion, and testing will be documented here as they are implemented.
