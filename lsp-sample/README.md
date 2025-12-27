@@ -1,84 +1,28 @@
 # PitScript Language Server Extension
 
-This is the VS Code extension for PitScript. It provides IDE features like error checking and code completion using a Language Server Protocol (LSP) implementation.
+Minimal run guide. All explanations and language details are documented in the repository root `README.md`.
 
-## What Does This Do?
+## Run (Development)
 
-When you write PitScript code in VS Code, this extension:
-- **Shows errors** when you make mistakes (like assigning wrong types)
-- **Shows warnings** for unused variables
-- **Suggests code completions** when you type (variables, keywords, snippets)
-
-## Project Structure
-
-```
-lsp-sample/
-├─ client/              # VS Code extension (runs in VS Code)
-│  ├─ src/
-│  │  └─ extension.ts   # Extension entry point
-│  └─ package.json
-│
-├─ server/              # Language server (analyzes your code)
-│  ├─ src/
-│  │  └─ server.ts      # Server implementation
-│  └─ package.json
-│
-├─ .vscode/             # VS Code debug configuration
-│  ├─ launch.json       # Debug settings
-│  └─ tasks.json        # Build tasks
-│
-└─ package.json         # Main extension manifest
-```
-
-## How to Run the Extension (Development)
-
-### 1. Install Dependencies
-
+### 1. Install dependencies
 ```bash
 cd lsp-sample
 npm install
 ```
 
-This will automatically install dependencies for both client and server.
-
-### 2. Build the Project
-
+### 2. Compile client and server
 ```bash
 npm run compile
 ```
 
-This compiles both the client and server TypeScript code.
+### 3. Launch Extension Development Host
+1. Open this folder in VS Code
+2. Press F5 (Run and Debug → "Launch Client")
+3. Open a `.pit` file or set language mode to `PitScript`
 
-### 3. Open in VS Code
-
-Open the `lsp-sample` folder in VS Code:
-
-```bash
-code .
-```
-
-### 4. Launch the Extension
-
-1. Press **Ctrl+Shift+D** (open Run and Debug panel)
-2. Select **"Launch Client"** from the dropdown
-3. Press **F5** (or click the green play button)
-
-This opens a new **Extension Development Host** window where your extension is active.
-
-### 5. Test the Extension
-
-In the Extension Development Host window:
-
-1. **Create a new file** (Ctrl+N)
-2. **Change language to Plain Text** (click language indicator in bottom-right, select "Plain Text")
-3. **Write PitScript code**:
-   ```javascript
-   int age;
-   string name;
-   
-   age = "wrong type";
-   name = "Ruben";
-   ```
+### Notes
+- Live diagnostics and completion appear automatically while editing.
+- For details on features, diagnostics, grammar, and screenshots, see the root `README.md`.
 4. **Save the file** (Ctrl+S)
 5. **Check for errors**:
    - Red squiggle under `age = "wrong type"`
@@ -86,9 +30,9 @@ In the Extension Development Host window:
 
 ### 6. Test Code Completion
 
-Type `if` and press Tab - should expand to:
+Type `sector` and press Tab - should expand to:
 ```javascript
-if (condition) {
+sector (condition) {
     
 }
 ```
@@ -127,29 +71,7 @@ Type variable names like `age` or `name` - they appear in autocomplete!
 4. Set breakpoints in `server/src/server.ts`
 5. Save a file in Extension Development Host to trigger server code
 
-## Features Provided
-
-### Diagnostics (Errors & Warnings)
-
-**Error: Type Mismatch**
-```javascript
-int number;
-number = "text";  // ❌ Error: Type mismatch - cannot assign string to int
-```
-
-**Warning: Unused Variable**
-```javascript
-int unused;       // ⚠️ Warning: Variable "unused" is declared but never used
-int used;
-used = 5;         // ✅ No warning
-```
-
-### Code Completion
-
-- **Variables**: Type `age` → see declared variables
-- **Keywords**: Type `int`, `string`, `boolean`
-- **Snippets**: Type `if`, `while`, `for`, `function` → expands to template
-- **Functions**: See declared function names
+## To See All Features Provided Go To Root README.md
 
 ## Troubleshooting
 
@@ -159,28 +81,9 @@ used = 5;         // ✅ No warning
 - Look for error messages
 
 **No errors showing:**
-- Make sure file is in "Plain Text" language mode
+- Make sure file is in "PitScript" language mode
 - Save the file (Ctrl+S) - diagnostics run on save
 
 **Autocomplete doesn't work:**
 - Trigger manually with Ctrl+Space
 - Make sure you're in the Extension Development Host window
-
-## Building for Production
-
-To package the extension as a `.vsix` file:
-
-```bash
-npm install -g vsce
-vsce package
-```
-
-This creates a `.vsix` file you can install in any VS Code instance.
-
-## Assignment Requirements Met
-
-✅ **Diagnostics**: Type mismatch errors + unused variable warnings  
-✅ **Code Completion**: Variables, keywords, snippets  
-✅ **ANTLR Parser**: Full lexer/parser with semantic analysis  
-✅ **LSP Implementation**: Client-server architecture  
-✅ **Tests**: Parser unit tests + potential E2E tests  

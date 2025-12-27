@@ -2,15 +2,15 @@
 // This file tests all syntax highlighting and all 3 error types
 
 // ========== TYPE DECLARATIONS (Orange) ==========
-pace lapTime;
-pace position;
-radio driverName;
-radio teamName;
-flag isRaining;
-flag isPolePosition;
+pace lapTime; //int
+pace position; //int
+radio driverName;   //string
+radio teamName;  //string
+flag isRaining;  //boolean
+flag isPolePosition;    //boolean
 
 // ========== ASSIGNMENTS & OPERATORS (Cyan operators, Blue numbers, Green strings, Red booleans) ==========
-lapTime = 90;
+lapTime = 90; 
 position = 1 + 2 - 3 * 4 / 5;
 driverName = "Max Verstappen";
 teamName = "Red Bull Racing";
@@ -55,7 +55,7 @@ lap (pace i; i < 10; i = i + 1) {
     lapTime = lapTime + 1;
 }
 
-// ========== FUNCTION DECLARATION: PIT (Dark blue function name, Red keyword) ==========
+// ========== FUNCTION DECLARATION: PIT (function) (Dark blue function name, Red keyword) ==========
 pit calculateLapTime(pace baseTime, pace delta): pace {
     pace result;
     result = baseTime + delta;
