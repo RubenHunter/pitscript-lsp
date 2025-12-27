@@ -1,10 +1,10 @@
-# RubenScript Language Server Extension
+# PitScript Language Server Extension
 
-This is the VS Code extension for RubenScript. It provides IDE features like error checking and code completion using a Language Server Protocol (LSP) implementation.
+This is the VS Code extension for PitScript. It provides IDE features like error checking and code completion using a Language Server Protocol (LSP) implementation.
 
 ## What Does This Do?
 
-When you write RubenScript code in VS Code, this extension:
+When you write PitScript code in VS Code, this extension:
 - **Shows errors** when you make mistakes (like assigning wrong types)
 - **Shows warnings** for unused variables
 - **Suggests code completions** when you type (variables, keywords, snippets)
@@ -71,7 +71,7 @@ In the Extension Development Host window:
 
 1. **Create a new file** (Ctrl+N)
 2. **Change language to Plain Text** (click language indicator in bottom-right, select "Plain Text")
-3. **Write RubenScript code**:
+3. **Write PitScript code**:
    ```javascript
    int age;
    string name;
@@ -104,12 +104,12 @@ Type variable names like `age` or `name` - they appear in autocomplete!
 
 2. **Server** (`server.ts`):
    - Receives document content from client
-   - Calls the parser (`rubenscript-parser` package)
+   - Calls the parser (`PitScript-parser` package)
    - Converts parser errors to diagnostics
    - Sends back errors and warnings to client
 
 3. **Parser** (`ts-template-package`):
-   - Tokenizes and parses RubenScript code
+   - Tokenizes and parses PitScript code
    - Performs semantic analysis (type checking, unused variables)
    - Returns errors and metadata to server
 
@@ -155,7 +155,7 @@ used = 5;         // ✅ No warning
 
 **Extension doesn't start:**
 - Make sure you ran `npm install` and `npm run compile`
-- Check the Output panel (Ctrl+Shift+U) → select "RubenScript Language Server"
+- Check the Output panel (Ctrl+Shift+U) → select "PitScript Language Server"
 - Look for error messages
 
 **No errors showing:**

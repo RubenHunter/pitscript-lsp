@@ -1,4 +1,4 @@
-import RubenScriptVisitor from './gen/RubenScriptVisitor';
+import PitScriptVisitor from './gen/PitScriptVisitor';
 import {
     VariableDeclarationContext,
     AssignmentContext,
@@ -9,16 +9,16 @@ import {
     ForStatementContext,
     ExpressionContext,
     PrimaryContext
-} from './gen/RubenScriptParser';
+} from './gen/PitScriptParser';
 
 /**
- * CustomVisitor implements semantic analysis for RubenScript
+ * CustomVisitor implements semantic analysis for PitScript
  * 
  * Semantic Diagnostics:
  * 1. ERROR: Type mismatch - assigning wrong type to variable
  * 2. WARNING: Unused variables - declared but never used
  */
-export default class CustomVisitor extends RubenScriptVisitor<object> {
+export default class CustomVisitor extends PitScriptVisitor<object> {
     // Track declared variables with their types
     private readonly _knownVariables: Map<string, string> = new Map();
     
@@ -107,17 +107,17 @@ export default class CustomVisitor extends RubenScriptVisitor<object> {
 
         // Check if it's a string literal
         if (text.startsWith('"') && text.endsWith('"')) {
-            return 'string';
+            return 'radio';
         }
 
         // Check if it's a boolean literal
-        if (text === 'true' || text === 'false') {
-            return 'boolean';
+        if (text === 'green' || text === 'red') {
+            return 'flag';
         }
 
         // Check if it's an integer literal
         if (/^\d+$/.test(text)) {
-            return 'int';
+            return 'pace';
         }
 
         // Check if it's a variable reference
@@ -141,9 +141,9 @@ export default class CustomVisitor extends RubenScriptVisitor<object> {
     private inferPrimaryType(primary: PrimaryContext): string | null {
         const text = primary.getText();
 
-        if (primary.INT()) return 'int';
-        if (primary.STRING()) return 'string';
-        if (primary.BOOLEAN()) return 'boolean';
+        if (primary.INT()) return 'pace';
+        if (primary.STRING()) return 'radio';
+        if (primary.BOOLEAN()) return 'flag';
         if (primary.ID()) {
             const varName = primary.ID()!.getText();
             return this._knownVariables.get(varName) || null;

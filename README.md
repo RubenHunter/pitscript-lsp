@@ -1,4 +1,4 @@
-# RubenScript Language - VS Code Extension
+# PitScript Language - VS Code Extension
 
 **Author:** Ruben
 
@@ -11,15 +11,15 @@ ruben.moons.1/
 ├─ ts-template-package/          # Parser and compiler
 │  ├─ src/ts/                    # TypeScript source
 │  │  ├─ gen/                    # ANTLR-generated files
-│  │  │  ├─ RubenScriptLexer.ts     # Generated: tokenizer
-│  │  │  ├─ RubenScriptParser.ts    # Generated: syntax parser
-│  │  │  ├─ RubenScriptVisitor.ts   # Generated: base visitor
-│  │  │  └─ RubenScriptListener.ts  # Generated: listener
+│  │  │  ├─ PitScriptLexer.ts     # Generated: tokenizer
+│  │  │  ├─ PitScriptParser.ts    # Generated: syntax parser
+│  │  │  ├─ PitScriptVisitor.ts   # Generated: base visitor
+│  │  │  └─ PitScriptListener.ts  # Generated: listener
 │  │  ├─ CustomVisitor.ts        # Semantic analysis (type checking)
 │  │  └─ index.ts                # Export parseSourceCode() function
 │  ├─ test/                      # Parser unit tests
-│  │  └─ index.test.ts           # Test file for grammar and semantics
-│  ├─ RubenScript.g4             # ANTLR4 grammar definition
+│  │  └─ index.test.ts           # Test file lap grammar and semantics
+│  ├─ PitScript.g4             # ANTLR4 grammar definition
 │  └─ package.json
 │
 └─ lsp-sample/                   # VS Code extension (coming next)
@@ -46,10 +46,10 @@ The parser is built using **ANTLR4** - a parser generator that reads grammar fil
    - `jest` - Test framework
    - `typescript` - Build compiler
 
-2. **Grammar File** (`RubenScript.g4`):
+2. **Grammar File** (`PitScript.g4`):
    - Defines the syntax of :
    - Converts grammar into TypeScript lexer and parser
-   - Creates `RubenScriptLexer.ts` and `RubenScriptParser.ts`
+   - Creates `PitScriptLexer.ts` and `PitScriptParser.ts`
    - Run: `npm run antlr` (requires ANTLR jar file)
 
 4. **Build the parser**:
@@ -60,38 +60,38 @@ The parser is built using **ANTLR4** - a parser generator that reads grammar fil
 
 3. **Generate ANTLR Files** (coming next):
    - Converts grammar into TypeScript lexer and parser
-   - Creates `RubenScriptLexer.ts` and `RubenScriptParser.ts`
+   - Creates `PitScriptLexer.ts` and `PitScriptParser.ts`
 
-## RubenScript Language Features
+## PitScript Language Features
 
 - **Variable declarations**: `int`, `string`, `boolean` types
 - **Functions**: with parameters and return types
-- **Control flow**: if/else, while loops, for loops
+- **Control flow**: if/else, stint loops, lap loops
 - **Expressions**: arithmetic and comparison operators
-- **Function calls**: with arguments
+- **pit calls**: with arguments
 
 ## Semantic Analysis
 
-RubenScript performs two types of semantic checks to catch common programming mistakes:
+PitScript performs two types of semantic checks to catch common programming mistakes:
 
 ### 1. Type Mismatch Detection (Error ❌)
 Variables have types (`int`, `string`, `boolean`). The compiler checks that you only assign values of the correct type:
 
 **Example:**
 ```javascript
-int age;
-age = "twenty";  // ❌ ERROR: Type mismatch - cannot assign string to int variable
+pace age;
+age = "twenty";  // ❌ ERROR: Type mismatch - cannot assign radio to pace variable
 ```
 
-The error message will say: *"Type mismatch - cannot assign string to int variable 'age'"*
+The error message will say: *"Type mismatch - cannot assign radio to pace variable 'age'"*
 
 ### 2. Unused Variable Detection (Warning ⚠️)
 If you declare a variable but never use it anywhere in your code, you get a warning:
 
 **Example:**
 ```javascript
-int unusedValue;     // ⚠️ WARNING: Variable "unusedValue" is declared but never used
-int count;
+pace unusedValue;     // ⚠️ WARNING: Variable "unusedValue" is declared but never used
+pace count;
 count = 10;          // ✅ OK - "count" is used in assignment
 ```
 
@@ -110,17 +110,17 @@ npm test
 
 ### What Gets Tested
 
-1. **Grammar Tests** - Check if code parses correctly:
-   - Variable declarations: `int x; string name;`
-   - Function declarations with parameters
-   - If/else statements, while loops, for loops
-   - Function calls with arguments
+1. **Grammar Tests** - Check sector code parses correctly:
+   - Variable declarations: `pace x; radio name;`
+   - pit declarations with parameters
+   - If/else statements, stint loops, lap loops
+   - pit calls with arguments
 
-2. **Semantic Error Tests** - Check if errors are detected:
+2. **Semantic Error Tests** - Check sector errors are detected:
    - Type mismatches (assigning wrong type to variable)
    - Using undeclared variables
    
-3. **Semantic Warning Tests** - Check if warnings work:
+3. **Semantic Warning Tests** - Check sector warnings work:
    - Unused variables get flagged
    - Variables used in conditions are not flagged
 
@@ -128,7 +128,7 @@ npm test
 ```typescript
 test('should detect type mismatch', () => {
   const code = `
-    int number;
+    pace number;
     number = "text";  // Wrong type!
   `;
   const result = parseSourceCode(code);

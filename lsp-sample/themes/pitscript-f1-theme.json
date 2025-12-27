@@ -1,0 +1,62 @@
+﻿{
+  "name": "PitScript F1 Theme",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1E1E1E",
+    "editor.foreground": "#D4D4D4"
+  },
+  "tokenColors": [
+    {
+      "scope": "keyword.control.pitscript",
+      "settings": {
+        "foreground": "#DC0000",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "storage.type.pitscript",
+      "settings": {
+        "foreground": "#FF8700",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "keyword.operator.pitscript",
+      "settings": {
+        "foreground": "#00D2BE"
+      }
+    },
+    {
+      "scope": "string.quoted.double.pitscript",
+      "settings": {
+        "foreground": "#006F62"
+      }
+    },
+    {
+      "scope": "constant.numeric.pitscript",
+      "settings": {
+        "foreground": "#0090FF"
+      }
+    },
+    {
+      "scope": "comment.line.double-slash.pitscript",
+      "settings": {
+        "foreground": "#00A0DE",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": "entity.name.function.pitscript",
+      "settings": {
+        "foreground": "#0600EF",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "constant.language.boolean.pitscript",
+      "settings": {
+        "foreground": "#ED1C24"
+      }
+    }
+  ]
+}

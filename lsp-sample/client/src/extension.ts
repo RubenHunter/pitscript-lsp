@@ -1,5 +1,5 @@
 /* --------------------------------------------------------------------------------------------
- * VS Code Extension Client for RubenScript
+ * VS Code Extension Client for PitScript
  * 
  * This is the entry point for the VS Code extension.
  * It launches the language server and connects to it.
@@ -40,10 +40,10 @@ export function activate(context: ExtensionContext) {
 
 	// Options to control the language client
 	const clientOptions: LanguageClientOptions = {
-		// Register the server for plain text and rubenscript documents
+		// Register the server for plain text and PitScript documents
 		documentSelector: [
 			{ scheme: 'file', language: 'plaintext' },
-			{ scheme: 'file', language: 'rubenscript' }
+			{ scheme: 'file', language: 'PitScript' }
 		],
 		synchronize: {
 			// Notify the server about file changes to '.clientrc files in the workspace
@@ -53,8 +53,8 @@ export function activate(context: ExtensionContext) {
 
 	// Create the language client and start the client
 	client = new LanguageClient(
-		'rubenScriptLanguageServer',
-		'RubenScript Language Server',
+		'PitScriptLanguageServer',
+		'PitScript Language Server',
 		serverOptions,
 		clientOptions
 	);

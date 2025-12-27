@@ -1,10 +1,10 @@
 const { parseSourceCode } = require('../src/ts/index');
 
 /**
- * Test suite for RubenScript parser
+ * Test suite lap PitScript parser
  * 
  * Tests:
- * - Correct AST generation for language constructs
+ * - Correct AST generation lap language constructs
  * - Syntax error detection
  * - Semantic analysis (type mismatch, unused variables)
  */
@@ -13,29 +13,29 @@ const { parseSourceCode } = require('../src/ts/index');
 
 test('should correctly parse variable declarations', (): void => {
     const sourceCode = `
-    int number;
-    string name;
-    boolean active;
+    pace number;
+    radio name;
+    flag active;
     `;
 
     const result = parseSourceCode(sourceCode);
     const expectedAst = [
-        [{ type: 'VariableDeclaration', variableType: 'int', variableName: 'number' }],
-        [{ type: 'VariableDeclaration', variableType: 'string', variableName: 'name' }],
-        [{ type: 'VariableDeclaration', variableType: 'boolean', variableName: 'active' }]
+        [{ type: 'VariableDeclaration', variableType: 'pace', variableName: 'number' }],
+        [{ type: 'VariableDeclaration', variableType: 'radio', variableName: 'name' }],
+        [{ type: 'VariableDeclaration', variableType: 'flag', variableName: 'active' }]
     ];
 
     expect(result.ast).toEqual(expectedAst);
     expect(result.variables.size).toBe(3);
-    expect(result.variables.get('number')).toBe('int');
-    expect(result.variables.get('name')).toBe('string');
-    expect(result.variables.get('active')).toBe('boolean');
+    expect(result.variables.get('number')).toBe('pace');
+    expect(result.variables.get('name')).toBe('radio');
+    expect(result.variables.get('active')).toBe('flag');
 });
 
 test('should correctly parse assignments', (): void => {
     const sourceCode = `
-    int x;
-    string message;
+    pace x;
+    radio message;
     
     x = 42;
     message = "Hello";
@@ -43,8 +43,8 @@ test('should correctly parse assignments', (): void => {
 
     const result = parseSourceCode(sourceCode);
     const expectedAst = [
-        [{ type: 'VariableDeclaration', variableType: 'int', variableName: 'x' }],
-        [{ type: 'VariableDeclaration', variableType: 'string', variableName: 'message' }],
+        [{ type: 'VariableDeclaration', variableType: 'pace', variableName: 'x' }],
+        [{ type: 'VariableDeclaration', variableType: 'radio', variableName: 'message' }],
         [{ type: 'Assignment', variableName: 'x', value: '42' }],
         [{ type: 'Assignment', variableName: 'message', value: '"Hello"' }]
     ];
@@ -52,10 +52,10 @@ test('should correctly parse assignments', (): void => {
     expect(result.ast).toEqual(expectedAst);
 });
 
-test('should correctly parse function declarations', (): void => {
+test('should correctly parse pit declarations', (): void => {
     const sourceCode = `
-    function greet(name: string): string {
-        string greeting;
+    pit greet(name: string): radio {
+        radio greeting;
         greeting = "Hello";
     }
     `;
@@ -66,9 +66,9 @@ test('should correctly parse function declarations', (): void => {
             type: 'FunctionDeclaration',
             functionName: 'greet',
             parameters: ['name'],
-            returnType: 'string',
+            returnType: 'radio',
             body: [
-                [{ type: 'VariableDeclaration', variableName: 'greeting', variableType: 'string' }],
+                [{ type: 'VariableDeclaration', variableName: 'greeting', variableType: 'radio' }],
                 [{ type: 'Assignment', variableName: 'greeting', value: '"Hello"' }]
             ]
         }]
@@ -77,14 +77,14 @@ test('should correctly parse function declarations', (): void => {
     expect(result.functionDeclarations.size).toBe(1);
     expect(result.functionDeclarations.get('greet')).toEqual({
         parameters: ['name'],
-        returnType: 'string'
+        returnType: 'radio'
     });
 });
 
-test('should correctly parse function calls', (): void => {
+test('should correctly parse pit calls', (): void => {
     const sourceCode = `
-    function print(text: string) {
-        int dummy;
+    pit print(text: string) {
+        pace dummy;
     }
     
     print("test");
@@ -95,14 +95,14 @@ test('should correctly parse function calls', (): void => {
     expect(result.functionCalls.get('print')).toEqual(['"test"']);
 });
 
-test('should correctly parse if statements', (): void => {
+test('should correctly parse sector statements', (): void => {
     const sourceCode = `
-    boolean flag;
-    int x;
+    flag isActive;
+    pace x;
     
-    if (flag) {
+    sector (flag) {
         x = 1;
-    } else {
+    } alternate {
         x = 2;
     }
     `;
@@ -111,17 +111,17 @@ test('should correctly parse if statements', (): void => {
     const ifStatement = (result.ast as any)[2][0];
     
     expect(ifStatement.type).toBe('IfStatement');
-    expect(ifStatement.condition).toBe('flag');
+    expect(ifStatement.condition).toBe('isActive');
     expect(ifStatement.thenBlock).toBeDefined();
     expect(ifStatement.elseBlock).toBeDefined();
 });
 
-test('should correctly parse while loops', (): void => {
+test('should correctly parse stint loops', (): void => {
     const sourceCode = `
-    boolean running;
-    int counter;
+    flag running;
+    pace counter;
     
-    while (running) {
+    stint (running) {
         counter = 1;
     }
     `;
@@ -134,11 +134,11 @@ test('should correctly parse while loops', (): void => {
     expect(whileStatement.body).toBeDefined();
 });
 
-test('should correctly parse for loops', (): void => {
+test('should correctly parse lap loops', (): void => {
     const sourceCode = `
-    int sum;
+    pace sum;
     
-    for (int i; i; i = 1) {
+    lap (int i; i; i = 1) {
         sum = 0;
     }
     `;
@@ -156,7 +156,7 @@ test('should correctly parse for loops', (): void => {
 
 test('SEMANTIC ERROR: should detect type mismatch on assignment', (): void => {
     const sourceCode = `
-    int number;
+    pace number;
     number = "text";
     `;
 
@@ -171,18 +171,18 @@ test('SEMANTIC ERROR: should detect type mismatch on assignment', (): void => {
     );
     
     expect(typeError).toBeDefined();
-    expect(typeError?.message).toContain('cannot assign string to int');
+    expect(typeError?.message).toContain('cannot assign radio to pace');
 });
 
 test('SEMANTIC ERROR: should detect multiple type mismatches', (): void => {
     const sourceCode = `
-    int x;
-    string name;
-    boolean flag;
+    pace x;
+    radio name;
+    flag isActive;
     
     x = "wrong";
     name = 123;
-    flag = "also wrong";
+    isActive = "also wrong";
     `;
 
     const result = parseSourceCode(sourceCode);
@@ -212,9 +212,9 @@ test('SEMANTIC ERROR: should detect undeclared variable usage', (): void => {
 
 test('SEMANTIC WARNING: should detect unused variables', (): void => {
     const sourceCode = `
-    int usedVar;
-    int unusedVar;
-    string anotherUnused;
+    pace usedVar;
+    pace unusedVar;
+    radio anotherUnused;
     
     usedVar = 42;
     `;
@@ -232,10 +232,10 @@ test('SEMANTIC WARNING: should detect unused variables', (): void => {
 
 test('SEMANTIC WARNING: variable used in condition should not trigger warning', (): void => {
     const sourceCode = `
-    boolean flag;
-    int x;
+    flag isActive;
+    pace x;
     
-    if (flag) {
+    sector (flag) {
         x = 1;
     }
     `;
@@ -249,9 +249,9 @@ test('SEMANTIC WARNING: variable used in condition should not trigger warning', 
     expect(flagWarning).toBeUndefined();
 });
 
-test('SEMANTIC WARNING: variable used in function call should not trigger warning', (): void => {
+test('SEMANTIC WARNING: variable used in pit call should not trigger warning', (): void => {
     const sourceCode = `
-    int value;
+    pace value;
     
     print(value);
     `;
@@ -267,11 +267,11 @@ test('SEMANTIC WARNING: variable used in function call should not trigger warnin
 
 // ==================== CORRECT CODE (NO ERRORS) ====================
 
-test('should have no errors for correct type assignments', (): void => {
+test('should have no errors lap correct type assignments', (): void => {
     const sourceCode = `
-    int x;
-    string name;
-    boolean flag;
+    pace x;
+    radio name;
+    flag isActive;
     
     x = 42;
     name = "Ruben";
@@ -286,9 +286,9 @@ test('should have no errors for correct type assignments', (): void => {
 
 test('should have no warnings when all variables are used', (): void => {
     const sourceCode = `
-    int a;
-    int b;
-    int c;
+    pace a;
+    pace b;
+    pace c;
     
     a = 1;
     b = 2;

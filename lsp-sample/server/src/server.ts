@@ -1,5 +1,5 @@
 /* --------------------------------------------------------------------------------------------
- * Language Server for RubenScript
+ * Language Server for PitScript
  * 
  * This server provides:
  * - Diagnostics (errors and warnings from CustomVisitor)
@@ -27,7 +27,7 @@ import {
 
 import {
 	parseSourceCode
-} from 'rubenscript-parser';
+} from 'PitScript-parser';
 
 // Create a connection for the server using Node's IPC as transport
 const connection = createConnection(ProposedFeatures.all);
@@ -89,24 +89,24 @@ connection.onInitialized(() => {
 });
 
 // Settings interface
-interface RubenScriptSettings {
+interface PitScriptSettings {
 	maxNumberOfProblems: number;
 }
 
 // Default settings
-const defaultSettings: RubenScriptSettings = { maxNumberOfProblems: 1000 };
-let globalSettings: RubenScriptSettings = defaultSettings;
+const defaultSettings: PitScriptSettings = { maxNumberOfProblems: 1000 };
+let globalSettings: PitScriptSettings = defaultSettings;
 
 // Cache settings for all open documents
-const documentSettings: Map<string, Thenable<RubenScriptSettings>> = new Map();
+const documentSettings: Map<string, Thenable<PitScriptSettings>> = new Map();
 
 connection.onDidChangeConfiguration(change => {
 	if (hasConfigurationCapability) {
 		// Reset all cached document settings
 		documentSettings.clear();
 	} else {
-		globalSettings = <RubenScriptSettings>(
-			(change.settings.rubenScriptLanguageServer || defaultSettings)
+		globalSettings = <PitScriptSettings>(
+			(change.settings.PitScriptLanguageServer || defaultSettings)
 		);
 	}
 
@@ -114,7 +114,7 @@ connection.onDidChangeConfiguration(change => {
 	documents.all().forEach(validateTextDocument);
 });
 
-function getDocumentSettings(resource: string): Thenable<RubenScriptSettings> {
+function getDocumentSettings(resource: string): Thenable<PitScriptSettings> {
 	if (!hasConfigurationCapability) {
 		return Promise.resolve(globalSettings);
 	}
@@ -122,7 +122,7 @@ function getDocumentSettings(resource: string): Thenable<RubenScriptSettings> {
 	if (!result) {
 		result = connection.workspace.getConfiguration({
 			scopeUri: resource,
-			section: 'rubenScriptLanguageServer'
+			section: 'PitScriptLanguageServer'
 		});
 		documentSettings.set(resource, result);
 	}
@@ -141,7 +141,7 @@ documents.onDidChangeContent(change => {
 });
 
 /**
- * Validate text document using RubenScript parser
+ * Validate text document using PitScript parser
  * Converts parser errors to LSP diagnostics
  */
 async function validateTextDocument(textDocument: TextDocument): Promise<void> {
@@ -167,7 +167,7 @@ async function validateTextDocument(textDocument: TextDocument): Promise<void> {
 				end: textDocument.positionAt(error.end),
 			},
 			message: error.message,
-			source: 'RubenScript',
+			source: 'PitScript',
 		};
 
 		diagnostics.push(diagnostic);
@@ -226,52 +226,52 @@ connection.onCompletion(
 
 		// Add keyword snippets
 		completionItems.push({
-			label: 'if',
+			label: 'sector',
 			kind: CompletionItemKind.Snippet,
-			detail: 'If statement',
-			insertText: 'if (${1:condition}) {\n\t$0\n}',
+			detail: 'Sector statement (if)',
+			insertText: 'sector (${1:condition}) {\n\t$0\n}',
 			insertTextFormat: 2, // Snippet format
-			documentation: 'Create an if statement'
+			documentation: 'Create a conditional sector statement'
 		});
 
 		completionItems.push({
-			label: 'ifelse',
+			label: 'sectoralternate',
 			kind: CompletionItemKind.Snippet,
-			detail: 'If-else statement',
-			insertText: 'if (${1:condition}) {\n\t${2}\n} else {\n\t${3}\n}',
+			detail: 'Sector-alternate statement (if-else)',
+			insertText: 'sector (${1:condition}) {\n\t${2}\n} else {\n\t${3}\n}',
 			insertTextFormat: 2,
-			documentation: 'Create an if-else statement'
+			documentation: 'Create a conditional sector with alternate strategy'
 		});
 
 		completionItems.push({
-			label: 'while',
+			label: 'stint',
 			kind: CompletionItemKind.Snippet,
-			detail: 'While loop',
-			insertText: 'while (${1:condition}) {\n\t$0\n}',
+			detail: 'Stint loop (while)',
+			insertText: 'stint (${1:condition}) {\n\t$0\n}',
 			insertTextFormat: 2,
-			documentation: 'Create a while loop'
+			documentation: 'Create a racing stint loop'
 		});
 
 		completionItems.push({
-			label: 'for',
+			label: 'lap',
 			kind: CompletionItemKind.Snippet,
-			detail: 'For loop',
-			insertText: 'for (${1:int i}; ${2:i}; ${3:i = 1}) {\n\t$0\n}',
+			detail: 'Lap loop (for)',
+			insertText: 'lap (\; ${2:i}; ${3:i = 1}) {\n\t$0\n}',
 			insertTextFormat: 2,
-			documentation: 'Create a for loop'
+			documentation: 'Create a lap loop'
 		});
 
 		completionItems.push({
-			label: 'function',
+			label: 'pit',
 			kind: CompletionItemKind.Snippet,
-			detail: 'Function declaration',
-			insertText: 'function ${1:name}(${2:param}: ${3:type}): ${4:returnType} {\n\t$0\n}',
+			detail: 'Pit declaration (function)',
+			insertText: 'pit ${1:name}(${2:param}: ${3:type}): ${4:returnType} {\n\t$0\n}',
 			insertTextFormat: 2,
-			documentation: 'Create a function'
+			documentation: 'Create a pit stop function'
 		});
 
 		// Add type keywords
-		['int', 'string', 'boolean'].forEach(type => {
+		['pace', 'radio', 'flag'].forEach(type => {
 			completionItems.push({
 				label: type,
 				kind: CompletionItemKind.Keyword,

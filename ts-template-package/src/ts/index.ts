@@ -1,6 +1,6 @@
 import * as antlr from 'antlr4';
-import RubenScriptLexer from './gen/RubenScriptLexer';
-import RubenScriptParser from './gen/RubenScriptParser';
+import PitScriptLexer from './gen/PitScriptLexer';
+import PitScriptParser from './gen/PitScriptParser';
 import CustomVisitor from './CustomVisitor';
 
 /**
@@ -15,7 +15,7 @@ type ParsedResult = {
 };
 
 /**
- * Parse RubenScript source code
+ * Parse PitScript source code
  * 
  * @param input - Source code string
  * @returns ParsedResult with AST, variables, functions, and errors
@@ -25,11 +25,11 @@ function parseSourceCode(input: string): ParsedResult {
     const chars = new antlr.CharStream(input);
     
     // Tokenize input
-    const lexer = new RubenScriptLexer(chars);
+    const lexer = new PitScriptLexer(chars);
     const tokens = new antlr.CommonTokenStream(lexer);
     
     // Parse tokens into AST
-    const parser = new RubenScriptParser(tokens);
+    const parser = new PitScriptParser(tokens);
     const context = parser.program();
     
     // Semantic analysis with custom visitor
