@@ -43,7 +43,7 @@ export function activate(context: ExtensionContext) {
 		// Register the server for plain text and PitScript documents
 		documentSelector: [
 			{ scheme: 'file', language: 'plaintext' },
-			{ scheme: 'file', language: 'PitScript' }
+			{ scheme: 'file', language: 'pitscript' }
 		],
 		synchronize: {
 			// Notify the server about file changes to '.clientrc files in the workspace

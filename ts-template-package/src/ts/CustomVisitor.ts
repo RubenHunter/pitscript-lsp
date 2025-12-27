@@ -25,6 +25,9 @@ export default class CustomVisitor extends PitScriptVisitor<object> {
     // Track variable usage (for unused variable warnings)
     private readonly _variableUsage: Map<string, boolean> = new Map();
     
+    // Track variable declaration positions (for unused variable warnings)
+    private readonly _variablePositions: Map<string, { start: number; end: number }> = new Map();
+    
     // Track declared functions
     private readonly _knownFunctions: Map<string, { parameters: string[]; returnType: string }> = new Map();
     
@@ -44,6 +47,11 @@ export default class CustomVisitor extends PitScriptVisitor<object> {
         if (type && name) {
             this._knownVariables.set(name, type);
             this._variableUsage.set(name, false); // Initially unused
+            // Store declaration position for unused variable warnings
+            this._variablePositions.set(name, {
+                start: ctx.start.start,
+                end: ctx.stop?.stop || ctx.start.stop
+            });
         }
 
         return {
@@ -278,12 +286,11 @@ export default class CustomVisitor extends PitScriptVisitor<object> {
     checkUnusedVariables(): void {
         this._variableUsage.forEach((used, varName) => {
             if (!used) {
-                // Find where this variable was declared (we don't have position tracking here)
-                // In a real implementation, you'd store the declaration position
+                const position = this._variablePositions.get(varName);
                 this._errors.push({
                     message: `Warning: Variable "${varName}" is declared but never used.`,
-                    start: 0,
-                    end: 0,
+                    start: position?.start || 0,
+                    end: position?.end || 0,
                     severity: 'warning'
                 });
             }

@@ -1,0 +1,16 @@
+pace lapTime;
+radio driver;
+flag winner;
+
+driver = "Max";
+lapTime = "90";
+winner = green;
+
+sector (condition) {
+    
+} alternate {
+    
+}
+lap (pace i; i; i = i + 1) {
+    
+}

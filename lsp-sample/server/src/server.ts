@@ -145,7 +145,18 @@ documents.onDidChangeContent(change => {
  * Converts parser errors to LSP diagnostics
  */
 async function validateTextDocument(textDocument: TextDocument): Promise<void> {
-	const settings = await getDocumentSettings(textDocument.uri);
+	// Only validate PitScript files (.pit, .pitscript) or files with pitscript language ID
+	const uri = textDocument.uri;
+	const isPitScriptFile = uri.endsWith('.pit') || uri.endsWith('.pitscript');
+	const isPitScriptLanguage = textDocument.languageId === 'pitscript';
+	
+	if (!isPitScriptFile && !isPitScriptLanguage) {
+		// Clear diagnostics for non-PitScript files
+		connection.sendDiagnostics({ uri: textDocument.uri, diagnostics: [] });
+		return;
+	}
+
+	const settings = await getDocumentSettings(textDocument.uri) || defaultSettings;
 	const text = textDocument.getText();
 
 	// Parse the source code using our parser
@@ -199,6 +210,15 @@ connection.onCompletion(
 			return [];
 		}
 
+		// Only provide completions for PitScript files
+		const uri = document.uri;
+		const isPitScriptFile = uri.endsWith('.pit') || uri.endsWith('.pitscript');
+		const isPitScriptLanguage = document.languageId === 'pitscript';
+		
+		if (!isPitScriptFile && !isPitScriptLanguage) {
+			return [];
+		}
+
 		const text = document.getText();
 		const parsedResult = parseSourceCode(text);
 
@@ -238,7 +258,7 @@ connection.onCompletion(
 			label: 'sectoralternate',
 			kind: CompletionItemKind.Snippet,
 			detail: 'Sector-alternate statement (if-else)',
-			insertText: 'sector (${1:condition}) {\n\t${2}\n} else {\n\t${3}\n}',
+			insertText: 'sector (${1:condition}) {\n\t${2}\n} alternate {\n\t${3}\n}',
 			insertTextFormat: 2,
 			documentation: 'Create a conditional sector with alternate strategy'
 		});
@@ -256,21 +276,21 @@ connection.onCompletion(
 			label: 'lap',
 			kind: CompletionItemKind.Snippet,
 			detail: 'Lap loop (for)',
-			insertText: 'lap (\; ${2:i}; ${3:i = 1}) {\n\t$0\n}',
-			insertTextFormat: 2,
-			documentation: 'Create a lap loop'
-		});
+		insertText: 'lap (${1:pace i}; ${2:i}; ${3:i = i + 1}) {\n\t$0\n}',
+		insertTextFormat: 2,
+		documentation: 'Create a lap loop'
+	});
 
-		completionItems.push({
-			label: 'pit',
-			kind: CompletionItemKind.Snippet,
-			detail: 'Pit declaration (function)',
-			insertText: 'pit ${1:name}(${2:param}: ${3:type}): ${4:returnType} {\n\t$0\n}',
-			insertTextFormat: 2,
-			documentation: 'Create a pit stop function'
-		});
+	completionItems.push({
+		label: 'pit',
+		kind: CompletionItemKind.Snippet,
+		detail: 'Pit stop function (function)',
+		insertText: 'pit ${1:name}(${2:param}: ${3:type}): ${4:returnType} {\n\t$0\n}',
+		insertTextFormat: 2,
+		documentation: 'Create a pit stop function'
+	});
 
-		// Add type keywords
+	// Add type keywords
 		['pace', 'radio', 'flag'].forEach(type => {
 			completionItems.push({
 				label: type,
@@ -299,3 +319,5 @@ documents.listen(connection);
 
 // Listen on the connection
 connection.listen();
+  
+

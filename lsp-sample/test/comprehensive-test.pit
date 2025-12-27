@@ -1,0 +1,102 @@
+// PITSCRIPT COMPREHENSIVE TEST FILE
+// This file tests all syntax highlighting and all 3 error types
+
+// ========== TYPE DECLARATIONS (Orange) ==========
+pace lapTime;
+pace position;
+radio driverName;
+radio teamName;
+flag isRaining;
+flag isPolePosition;
+
+// ========== ASSIGNMENTS & OPERATORS (Cyan operators, Blue numbers, Green strings, Red booleans) ==========
+lapTime = 90;
+position = 1 + 2 - 3 * 4 / 5;
+driverName = "Max Verstappen";
+teamName = "Red Bull Racing";
+isRaining = red;
+isPolePosition = green;
+
+// ========== COMPARISONS (Cyan operators) ==========
+pace fastLap;
+fastLap = 85;
+flag comparison1;
+flag comparison2;
+flag comparison3;
+flag comparison4;
+flag comparison5;
+flag comparison6;
+
+comparison1 = fastLap == 85;
+comparison2 = fastLap != 90;
+comparison3 = fastLap < 100;
+comparison4 = fastLap > 80;
+comparison5 = fastLap <= 85;
+comparison6 = fastLap >= 85;
+
+// ========== CONTROL FLOW: SECTOR (if) ALTERNATE (else) (Red keywords) ==========
+sector (lapTime < 90) {
+    position = 1;
+}
+
+sector (isRaining == green) {
+    lapTime = lapTime + 10;
+} alternate {
+    lapTime = lapTime - 5;
+}
+
+// ========== LOOPS: STINT (while) (Red keywords) ==========
+stint (position > 0) {
+    position = position - 1;
+}
+
+// ========== LOOPS: LAP (for) (Red keywords) ==========
+lap (pace i; i < 10; i = i + 1) {
+    lapTime = lapTime + 1;
+}
+
+// ========== FUNCTION DECLARATION: PIT (Dark blue function name, Red keyword) ==========
+pit calculateLapTime(pace baseTime, pace delta): pace {
+    pace result;
+    result = baseTime + delta;
+    boxbox result;
+}
+
+// ========== FUNCTION CALL (Dark blue function name) ==========
+pace finalTime;
+finalTime = calculateLapTime(90, 5);
+
+// ========== ERROR 1: UNUSED VARIABLE (WARNING) ==========
+pace unusedVariable;
+
+// ========== ERROR 2: TYPE MISMATCH (ERROR - assigning string to pace) ==========
+pace wrongType;
+wrongType = "this should be a number";
+
+// ========== ERROR 3: UNDEFINED VARIABLE (ERROR - using variable that doesn't exist) ==========
+pace testValue;
+testValue = undeclaredVariable;
+
+// ========== COMPLEX EXAMPLE WITH ALL FEATURES ==========
+pit checkWeatherStrategy(flag weather, pace currentLap): radio {
+    radio strategy;
+    
+    sector (weather == green) {
+        // Light blue comment: Dry conditions
+        strategy = "Soft tyres";
+    } alternate {
+        // Light blue comment: Wet conditions
+        strategy = "Intermediate tyres";
+    }
+    
+    stint (currentLap < 50) {
+        lap (pace j; j < 5; j = j + 1) {
+            currentLap = currentLap + 1;
+        }
+    }
+    
+    boxbox strategy;
+}
+
+radio finalStrategy;
+finalStrategy = checkWeatherStrategy(isRaining, 30);

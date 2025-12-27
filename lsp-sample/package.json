@@ -20,7 +20,7 @@
                 },
     "activationEvents":  [
                              "onLanguage:plaintext",
-                             "onLanguage:PitScript"
+                             "onLanguage:pitscript"
                          ],
     "main":  "./client/out/extension",
     "contributes":  {
