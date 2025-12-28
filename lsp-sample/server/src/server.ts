@@ -27,7 +27,7 @@ import {
 
 import {
 	parseSourceCode
-} from 'PitScript-parser';
+} from 'rubenscript-parser';
 
 // Create a connection for the server using Node's IPC as transport
 const connection = createConnection(ProposedFeatures.all);
@@ -309,7 +309,6 @@ connection.onCompletion(
  */
 connection.onCompletionResolve(
 	(item: CompletionItem): CompletionItem => {
-		// Could add more documentation here if needed
 		return item;
 	}
 );
@@ -317,7 +316,6 @@ connection.onCompletionResolve(
 // Make the text document manager listen on the connection
 documents.listen(connection);
 
-// Listen on the connection
 connection.listen();
   
 

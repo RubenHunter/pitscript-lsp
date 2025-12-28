@@ -94,6 +94,6 @@
                             "typescript":  "^5.1.3"
                         },
     "dependencies":  {
-                         "PitScript-parser":  "file:../ts-template-package"
+                         "rubenscript-parser":  "file:../ts-template-package"
                      }
 }
