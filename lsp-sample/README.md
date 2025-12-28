@@ -2,6 +2,50 @@
 
 Minimal run guide. All explanations and language details are documented in the repository root `README.md`.
 
+## Install Pre-built Extension (VSIX)
+
+If you have a `.vsix` file:
+
+1. Open VS Code
+2. Go to Extensions view (Ctrl+Shift+X)
+3. Click the "..." menu → "Install from VSIX..."
+4. Select `lsp-sample-1.0.0.vsix`
+5. Reload VS Code
+6. Open or create a `.pit` file to activate the extension
+
+The VSIX is self-contained and works on any computer without needing to build from source.
+
+## Build VSIX from Source
+
+To create the `.vsix` package yourself:
+
+1. **Install dependencies** (from repo root):
+   ```bash
+   npm install
+   ```
+
+2. **Build the parser**:
+   ```bash
+   npm run build --workspace=ts-template-package
+   ```
+
+3. **Prepare parser for packaging**:
+   ```bash
+   cd lsp-sample/server
+   Remove-Item -Recurse -Force node_modules\rubenscript-parser
+   Copy-Item -Recurse ..\..\ts-template-package node_modules\rubenscript-parser
+   cd node_modules\rubenscript-parser
+   npm install --production
+   cd ../../..
+   ```
+
+4. **Package extension**:
+   ```bash
+   npx vsce package --allow-star-activation
+   ```
+
+Output: `lsp-sample-1.0.0.vsix` in the `lsp-sample` folder.
+
 ## Run (Development)
 
 ### 1. Install dependencies
