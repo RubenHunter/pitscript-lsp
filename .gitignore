@@ -5,11 +5,16 @@ dist/
 out/
 
 # IDEs
-.vscode/
 .idea/
 *.swp
 *.swo
 *~
+
+# VS Code project launch/tasks (keep checked in for new devs)
+!.vscode/
+!lsp-sample/.vscode/
+!lsp-sample/.vscode/launch.json
+!lsp-sample/.vscode/tasks.json
 
 # OS
 .DS_Store

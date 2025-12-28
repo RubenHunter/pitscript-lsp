@@ -1,0 +1,49 @@
+{
+	"version": "2.0.0",
+	"options": {
+		"shell": {
+			"executable": "C:\\Windows\\System32\\cmd.exe",
+			"args": ["/d", "/c"]
+		}
+	},
+	"tasks": [
+		{
+			"label": "npm: compile",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": ["run", "compile"],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"group": "build",
+			"presentation": {
+				"panel": "dedicated",
+				"reveal": "always"
+			},
+			"problemMatcher": [
+				"$tsc"
+			]
+		},
+		{
+			"label": "npm: watch",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": ["run", "watch"],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": true,
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"panel": "dedicated",
+				"reveal": "always"
+			},
+			"problemMatcher": [
+				"$tsc-watch"
+			]
+		}
+	]
+}
