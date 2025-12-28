@@ -100,7 +100,7 @@ test('should correctly parse sector statements', (): void => {
     flag isActive;
     pace x;
     
-    sector (flag) {
+    sector (isActive) {
         x = 1;
     } alternate {
         x = 2;

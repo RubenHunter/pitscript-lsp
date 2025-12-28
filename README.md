@@ -14,7 +14,7 @@ A custom scripting language inspired by Formula 1 terminology with full VS Code 
 5. [Code Completion](#code-completion)
 6. [Build & Run Instructions](#build--run-instructions)
 7. [Testing](#testing)
-8. [Screenshots](#screenshots)
+8. [SCREENSHOTS](#screenshots)
 
 ---
 
@@ -397,18 +397,21 @@ npm test
 ## Screenshots
 
 ### VS Code Syntax Highlighting
-![Syntax Highlighting](docs/syntax-highlighting.png)
-*PitScript F1 theme applied to comprehensive-test.pit showing colored keywords (red), types (orange), operators (cyan), strings (green), numbers (blue)*
+![Syntax Highlighting](media/syntax.png)
+
+*PitScript F1 theme applied to comprehensive-test.pit showing colored keywords (red-ferrari), types (orange-mclarenPapaya), operators (cyan-mercedes), strings (green-astonMartin), numbers (blue-redBull/racingBulls) see THEME-COLORS.md for more colour information*
 
 ### Diagnostics in Action
-![Diagnostics](docs/diagnostics.png)
+![Diagnostics](media/errors.png)
+
 *Three diagnostics shown in comprehensive-test.pit:*
-- *Line 67: Type mismatch error (orange squiggle)*
-- *Line 72: Undefined variable error (red squiggle)*
-- *Line 63: Unused variable warning (yellow squiggle)*
+- *Line 70: Unused variable warning (yellow squiggle)*
+- *Line 74: Type mismatch error (red squiggle)*
+- *Line 94: Undefined variable error (red squiggle)*
 
 ### Code Completion
-![Code Completion](docs/completion.png)
+![Code Completion](media/autocomplete.png)
+
 *Completion menu showing variables, keywords, and function suggestions*
 
 ---

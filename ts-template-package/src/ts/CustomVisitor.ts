@@ -62,7 +62,6 @@ export default class CustomVisitor extends PitScriptVisitor<object> {
     };
 
     /**
-     * Visit assignment: x = 5; name = "Ruben";
      * 
      * SEMANTIC ERROR: Type mismatch
      * - Check if assigned value type matches variable declaration type
