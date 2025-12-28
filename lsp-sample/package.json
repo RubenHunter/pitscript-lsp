@@ -78,8 +78,13 @@
                     },
     "scripts":  {
                     "vscode:prepublish":  "npm run compile",
-                    "compile":  "tsc -b",
-                    "watch":  "tsc -b -w",
+                    "compile":  "npm run compile:client && npm run compile:server",
+                    "compile:client":  "cd client && npm run compile",
+                    "compile:server":  "cd server && npm run compile",
+                    "watch":  "npm run watch:client & npm run watch:server",
+                    "watch:client":  "cd client && npm run watch",
+                    "watch:server":  "cd server && npm run watch",
+                    "prepare":  "npm run compile",
                     "lint":  "eslint ./client/src ./server/src --ext .ts,.tsx",
                     "postinstall":  "cd client \u0026\u0026 npm install \u0026\u0026 cd ../server \u0026\u0026 npm install \u0026\u0026 cd ..",
                     "test":  "sh ./scripts/e2e.sh"
