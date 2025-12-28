@@ -17,31 +17,34 @@ The VSIX is self-contained and works on any computer without needing to build fr
 
 ## Build VSIX from Source
 
-To create the `.vsix` package yourself:
+### To create the `.vsix` package yourself (start from **repository root** in powershell):
 
-1. **Install dependencies** (from repo root):
+1. **Install dependencies**:
    ```bash
-   npm install
+   npm.cmd install
    ```
 
 2. **Build the parser**:
    ```bash
-   npm run build --workspace=ts-template-package
+   cd ts-template-package
+   npm.cmd run build
+   cd ..
    ```
 
 3. **Prepare parser for packaging**:
-   ```bash
-   cd lsp-sample/server
+   ```powershell
+   cd lsp-sample\server
    Remove-Item -Recurse -Force node_modules\rubenscript-parser
    Copy-Item -Recurse ..\..\ts-template-package node_modules\rubenscript-parser
    cd node_modules\rubenscript-parser
-   npm install --production
-   cd ../../..
+   npm.cmd install --omit=dev
+   cd ..\..\..\..
    ```
 
 4. **Package extension**:
    ```bash
-   npx vsce package --allow-star-activation
+   cd lsp-sample
+   npx.cmd vsce package --allow-star-activation
    ```
 
 Output: `lsp-sample-1.0.0.vsix` in the `lsp-sample` folder.
